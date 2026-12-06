@@ -1,4 +1,9 @@
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import Flask, render_template, jsonify, request
 import mysql.connector
 
@@ -6,10 +11,11 @@ app = Flask(__name__)
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="DS17@user",
-        database="OperationSafeHaven"
+        host=os.getenv("DB_HOST", "localhost"),
+        user=os.getenv("DB_USER", "root"),
+        password=os.getenv("DS17@user"),
+        database=os.getenv("DB_NAME", "OperationSafeHaven"),
+        port=int(os.getenv("DB_PORT", "3306"))
     )
 
 def query(sql, values=(), fetch=False):
