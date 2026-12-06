@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Safe Haven | Command Centre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <div class="eyebrow">CLASSIFIED • BUNKER ADMINISTRATION SYSTEM</div>
+        <h1>OPERATION <span>SAFE HAVEN</span></h1>
+    </div>
+    <div class="system-status"><span></span> SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <p class="side-label">COMMAND MENU</p>
+        <a href="#dashboard">01 / Dashboard</a>
+        <a href="#residents">02 / Residents</a>
+        <a href="#rooms">03 / Rooms</a>
+        <a href="#assignments">04 / Room Allocation</a>
+        <a href="#staff">05 / Staff</a>
+        <a href="#inventory">06 / Inventory</a>
+        <a href="#medical">07 / Medical Records</a>
+        <a href="#incidents">08 / Incidents</a>
+        <a href="#schedules">09 / Duty Schedules</a>
+        <div class="sidebar-footer">SAFE HAVEN<br>SECURE OPERATIONS</div>
+    </aside>
+
+    <main class="content">
+
+        <section id="dashboard" class="section">
+            <div class="section-heading">
+                <div><p class="eyebrow">CENTRAL CONTROL</p><h2>COMMAND DASHBOARD</h2></div>
+                <span class="date-stamp">DECEMBER 2026</span>
+            </div>
+            <div class="stats">
+                <div class="stat"><p>REGISTERED RESIDENTS</p><strong id="resident-count">0</strong></div>
+                <div class="stat"><p>AVAILABLE ROOMS</p><strong id="room-count">0</strong></div>
+                <div class="stat"><p>ACTIVE STAFF</p><strong id="staff-count">0</strong></div>
+                <div class="stat"><p>RECORDED INCIDENTS</p><strong id="incident-count">0</strong></div>
+            </div>
+            <div class="panel">
+                <h3>COMMAND BRIEFING</h3>
+                <p class="muted">Centralized monitoring of residents, accommodation, personnel, supplies and bunker operations.</p>
+                <div id="dashboard-inventory" class="mini-grid"></div>
+            </div>
+        </section>
+
+        <section id="residents" class="section panel">
+            <p class="eyebrow">PERSONNEL REGISTER / 01</p>
+            <h2>RESIDENT MANAGEMENT</h2>
+            <form id="resident-form" class="form-grid">
+                <input id="name" placeholder="Resident name" required>
+                <input id="age" type="number" min="1" placeholder="Age" required>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option>Male</option><option>Female</option><option>Other</option>
+                </select>
+                <button>ADD RESIDENT</button>
+            </form>
+            <p class="message" id="resident-message"></p>
+            <div class="table-wrap" id="residents-list"></div>
+        </section>
+
+        <section id="rooms" class="section panel">
+            <p class="eyebrow">ACCOMMODATION REGISTER / 02</p>
+            <h2>ROOM DIRECTORY</h2>
+            <div class="table-wrap" id="rooms-list"></div>
+        </section>
+
+        <section id="assignments" class="section panel">
+            <p class="eyebrow">ACCOMMODATION CONTROL / 03</p>
+            <h2>ROOM ALLOCATION</h2>
+            <form id="assignment-form" class="form-grid">
+                <select id="assignment-resident" required>
+                    <option value="">Select resident</option>
+                </select>
+                <select id="assignment-room" required>
+                    <option value="">Select room</option>
+                </select>
+                <button>ASSIGN ROOM</button>
+            </form>
+            <p class="message" id="assignment-message"></p>
+            <div class="table-wrap" id="assignments-list"></div>
+        </section>
+
+        <section id="staff" class="section panel">
+            <p class="eyebrow">PERSONNEL / 04</p>
+            <h2>STAFF MANAGEMENT</h2>
+            <form id="staff-form" class="form-grid">
+                <input id="staff-name" placeholder="Full name" required>
+                <input id="staff-department" placeholder="Department" required>
+                <input id="staff-designation" placeholder="Designation" required>
+                <input id="staff-contact" placeholder="Contact number" required>
+                <button>ADD STAFF</button>
+            </form>
+            <p class="message" id="staff-message"></p>
+            <div class="table-wrap" id="staff-list"></div>
+        </section>
+
+        <section id="inventory" class="section panel">
+            <p class="eyebrow">SUPPLY CONTROL / 05</p>
+            <h2>INVENTORY MANAGEMENT</h2>
+            <form id="inventory-form" class="form-grid">
+                <input id="resource-name" placeholder="Resource name" required>
+                <input id="resource-category" placeholder="Category" required>
+                <input id="resource-unit" placeholder="Unit (litres, packets...)" required>
+                <input id="resource-quantity" type="number" min="0" placeholder="Initial quantity" required>
+                <button>ADD RESOURCE</button>
+            </form>
+            <form id="consume-form" class="form-grid secondary-form">
+                <select id="consume-resource" required>
+                    <option value="">Select resource</option>
+                </select>
+                <input id="consume-quantity" type="number" min="1" placeholder="Quantity used" required>
+                <button class="warning-button">RECORD CONSUMPTION</button>
+            </form>
+            <p class="message" id="inventory-message"></p>
+            <div class="table-wrap" id="inventory-list"></div>
+        </section>
+
+        <section id="medical" class="section panel">
+            <p class="eyebrow">HEALTH REGISTER / 06</p>
+            <h2>MEDICAL RECORDS</h2>
+            <form id="medical-form" class="form-grid">
+                <select id="medical-resident" required>
+                    <option value="">Select resident</option>
+                </select>
+                <input id="diagnosis" placeholder="Diagnosis" required>
+                <input id="treatment" placeholder="Treatment / notes" required>
+                <button>SAVE MEDICAL RECORD</button>
+            </form>
+            <p class="message" id="medical-message"></p>
+            <div class="table-wrap" id="medical-list"></div>
+        </section>
+
+        <section id="incidents" class="section panel">
+            <p class="eyebrow">OPERATIONS LOG / 07</p>
+            <h2>EMERGENCY INCIDENTS</h2>
+            <form id="incident-form" class="form-grid">
+                <input id="incident-type" placeholder="Incident type" required>
+                <input id="incident-description" placeholder="Description" required>
+                <select id="incident-status">
+                    <option>Open</option><option>Under Review</option><option>Resolved</option>
+                </select>
+                <button>LOG INCIDENT</button>
+            </form>
+            <p class="message" id="incident-message"></p>
+            <div class="table-wrap" id="incidents-list"></div>
+        </section>
+
+        <section id="schedules" class="section panel">
+            <p class="eyebrow">PERSONNEL OPERATIONS / 08</p>
+            <h2>DUTY SCHEDULES</h2>
+            <form id="schedule-form" class="form-grid">
+                <select id="schedule-staff" required>
+                    <option value="">Select staff member</option>
+                </select>
+                <input id="duty-date" type="date" required>
+                <select id="duty-shift" required>
+                    <option value="">Select shift</option>
+                    <option>Morning</option><option>Afternoon</option><option>Night</option>
+                </select>
+                <button>CREATE SCHEDULE</button>
+            </form>
+            <p class="message" id="schedule-message"></p>
+            <div class="table-wrap" id="schedules-list"></div>
+        </section>
+
+        <footer>OPERATION SAFE HAVEN • BUNKER MANAGEMENT SYSTEM • 2026</footer>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
