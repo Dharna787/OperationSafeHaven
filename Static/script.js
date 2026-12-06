@@ -249,14 +249,6 @@ async function submitForm(formId, url, messageId) {
 }
 
 
-        showMessage(messageId, 'Saved successfully!');
-        form.reset();
-        await loadDashboard();
-        if (after) after();
-    } catch (error) {
-        showMessage(messageId, error.message, true);
-    }
-}
 
 $('resident-form').addEventListener('submit', async e => {
     e.preventDefault();
