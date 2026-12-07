@@ -4,179 +4,411 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171916">
+    <meta name="description" content="Operation Safe Haven — Underground Bunker Management and Command System.">
     <title>Operation Safe Haven | Command Centre</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+<div class="page-noise"></div>
 
 <header class="topbar">
-    <div>
-        <div class="eyebrow">CLASSIFIED • BUNKER ADMINISTRATION SYSTEM</div>
-        <h1>OPERATION <span>SAFE HAVEN</span></h1>
+    <a href="#dashboard" class="brand">
+        <span class="brand-mark">OS<span>H</span></span>
+        <span class="brand-copy">
+            <strong>OPERATION SAFE HAVEN</strong>
+            <small>UNDERGROUND COMMAND SYSTEM</small>
+        </span>
+    </a>
+
+    <div class="topbar-right">
+        <div class="top-status"><span class="status-light"></span> SYSTEM OPERATIONAL</div>
+        <div class="top-divider"></div>
+        <div class="top-classification">INTERNAL // RESTRICTED</div>
     </div>
-    <div class="system-status"><span></span> SYSTEM ONLINE</div>
 </header>
 
 <div class="layout">
     <aside class="sidebar">
-        <p class="side-label">COMMAND MENU</p>
-        <a href="#dashboard">01 / Dashboard</a>
-        <a href="#residents">02 / Residents</a>
-        <a href="#rooms">03 / Rooms</a>
-        <a href="#assignments">04 / Room Allocation</a>
-        <a href="#staff">05 / Staff</a>
-        <a href="#inventory">06 / Inventory</a>
-        <a href="#medical">07 / Medical Records</a>
-        <a href="#incidents">08 / Incidents</a>
-        <a href="#schedules">09 / Duty Schedules</a>
-        <div class="sidebar-footer">SAFE HAVEN<br>SECURE OPERATIONS</div>
+        <div class="sidebar-heading">COMMAND MENU <span>01—09</span></div>
+
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link active"><span class="nav-number">01</span><span>Overview</span></a>
+            <a href="#residents" class="nav-link"><span class="nav-number">02</span><span>Residents</span></a>
+            <a href="#rooms" class="nav-link"><span class="nav-number">03</span><span>Room Registry</span></a>
+            <a href="#allocation" class="nav-link"><span class="nav-number">04</span><span>Room Allocation</span></a>
+            <a href="#staff" class="nav-link"><span class="nav-number">05</span><span>Personnel</span></a>
+            <a href="#inventory" class="nav-link"><span class="nav-number">06</span><span>Supply Depot</span></a>
+            <a href="#medical" class="nav-link"><span class="nav-number">07</span><span>Medical Records</span></a>
+            <a href="#incidents" class="nav-link"><span class="nav-number">08</span><span>Incident Log</span></a>
+            <a href="#schedule" class="nav-link"><span class="nav-number">09</span><span>Duty Roster</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-stamp">SAFE<br>HAVEN</div>
+            <p>ESTABLISHED<br><strong>1944 · FIELD DIVISION</strong></p>
+            <div class="sidebar-line"></div>
+            <small>AUTHORIZED PERSONNEL ONLY</small>
+        </div>
     </aside>
 
-    <main class="content">
+    <main class="main-content">
 
-        <section id="dashboard" class="section">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section dashboard-section">
+            <div class="eyebrow"><span class="eyebrow-line"></span> FIELD OPERATIONS / CENTRAL CONTROL</div>
+
+            <div class="hero">
+                <div class="hero-copy">
+                    <div class="hero-kicker">THE UNDERGROUND NETWORK</div>
+                    <h1>OPERATION<br><em>SAFE HAVEN</em></h1>
+                    <p class="hero-description">
+                        A central command system for managing life below ground.
+                        Monitor personnel, coordinate resources, and maintain
+                        operational readiness from one secure location.
+                    </p>
+                    <a href="#residents" class="hero-link">ENTER COMMAND CENTRE <span>↗</span></a>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image"></div>
+                    <div class="image-caption">
+                        <span>ARCHIVE PHOTOGRAPH</span>
+                        <span>FIG. 001 / UNDERGROUND FACILITY</span>
+                    </div>
+                    <div class="hero-coordinate">51°30' N<br>00°07' W</div>
+                    <div class="hero-stamp">FIELD<br>ARCHIVE</div>
+                </div>
+
+                <div class="hero-bottom">
+                    <span>OPERATIONAL DIVISION — 04</span>
+                    <span>SECURE FACILITY / EST. 1944</span>
+                    <span>DOCUMENT 001-A</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card stat-residents">
+                    <div class="stat-top"><span>01 / POPULATION</span><span class="stat-symbol">◉</span></div>
+                    <div class="stat-number" id="resident-count">—</div>
+                    <div class="stat-label">REGISTERED RESIDENTS</div>
+                    <div class="stat-bottom">PERSONNEL & CIVILIANS</div>
+                </article>
+
+                <article class="stat-card stat-rooms">
+                    <div class="stat-top"><span>02 / ACCOMMODATION</span><span class="stat-symbol">⌂</span></div>
+                    <div class="stat-number" id="room-count">—</div>
+                    <div class="stat-label">AVAILABLE ROOMS</div>
+                    <div class="stat-bottom">FACILITY CAPACITY</div>
+                </article>
+
+                <article class="stat-card stat-staff">
+                    <div class="stat-top"><span>03 / PERSONNEL</span><span class="stat-symbol">✣</span></div>
+                    <div class="stat-number" id="staff-count">—</div>
+                    <div class="stat-label">ACTIVE STAFF</div>
+                    <div class="stat-bottom">ASSIGNED OPERATORS</div>
+                </article>
+
+                <article class="stat-card stat-incidents">
+                    <div class="stat-top"><span>04 / SECURITY</span><span class="stat-symbol">⚑</span></div>
+                    <div class="stat-number" id="incident-count">—</div>
+                    <div class="stat-label">RECORDED INCIDENTS</div>
+                    <div class="stat-bottom">FACILITY EVENT LOG</div>
+                </article>
+            </div>
+
+            <div class="dashboard-lower">
+                <article class="briefing-panel">
+                    <div class="panel-heading">
+                        <div><span class="panel-index">A / 01</span><h2>COMMAND BRIEFING</h2></div>
+                        <span class="red-stamp">FIELD NOTE</span>
+                    </div>
+                    <p class="briefing-lead">“Preparedness is the foundation of survival.”</p>
+                    <p class="briefing-text">
+                        This facility operates as a coordinated underground settlement.
+                        Every resident, room, supply, and duty assignment contributes to
+                        the stability of the entire network.
+                    </p>
+                    <div class="briefing-footer">
+                        <span>DIRECTIVE 04-B</span>
+                        <span>KEEP RECORDS CURRENT</span>
+                    </div>
+                </article>
+
+                <article class="supply-panel">
+                    <div class="panel-heading">
+                        <div><span class="panel-index">B / 02</span><h2>SUPPLY SNAPSHOT</h2></div>
+                        <span class="small-tag">LIVE REGISTER</span>
+                    </div>
+                    <div id="dashboard-inventory" class="dashboard-inventory">
+                        <p class="empty-note">Awaiting inventory records...</p>
+                    </div>
+                    <a href="#inventory" class="text-link">OPEN SUPPLY DEPOT ↗</a>
+                </article>
+            </div>
+
+            <div class="archive-strip">
+                <div class="archive-heading">
+                    <span>VISUAL RECORDS / 1940s ARCHIVE</span>
+                    <span>PLATE 01—03</span>
+                </div>
+                <div class="archive-gallery">
+                    <figure class="archive-photo photo-one">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Operationsroom.JPG" alt="Historic underground operations room">
+                        <figcaption><span>PLATE 01</span> OPERATIONS ROOM</figcaption>
+                    </figure>
+                    <figure class="archive-photo photo-two">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bunker_interior.jpg" alt="Historic bunker interior">
+                        <figcaption><span>PLATE 02</span> UNDERGROUND STRUCTURE</figcaption>
+                    </figure>
+                    <figure class="archive-photo photo-three">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gangcommandobunker.JPG" alt="Historic command bunker">
+                        <figcaption><span>PLATE 03</span> COMMAND FACILITY</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESIDENTS -->
+        <section id="residents" class="section">
             <div class="section-heading">
-                <div><p class="eyebrow">CENTRAL CONTROL</p><h2>COMMAND DASHBOARD</h2></div>
-                <span class="date-stamp">DECEMBER 2026</span>
+                <div><span class="eyebrow">02 / POPULATION REGISTER</span><h2>RESIDENTS <em>& REGISTRY</em></h2></div>
+                <span class="section-code">FILE: RES-02</span>
             </div>
-            <div class="stats">
-                <div class="stat"><p>REGISTERED RESIDENTS</p><strong id="resident-count">0</strong></div>
-                <div class="stat"><p>AVAILABLE ROOMS</p><strong id="room-count">0</strong></div>
-                <div class="stat"><p>ACTIVE STAFF</p><strong id="staff-count">0</strong></div>
-                <div class="stat"><p>RECORDED INCIDENTS</p><strong id="incident-count">0</strong></div>
+
+            <div class="content-grid">
+                <form id="resident-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 02-A</span><h3>REGISTER RESIDENT</h3></div></div>
+                    <label for="name">FULL NAME</label>
+                    <input type="text" id="name" name="name" placeholder="Enter resident name" required>
+                    <div class="form-row">
+                        <div><label for="age">AGE</label><input type="number" id="age" name="age" min="0" placeholder="Age" required></div>
+                        <div><label for="gender">GENDER</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-button">ADD TO REGISTER <span>↗</span></button>
+                    <p id="resident-message" class="form-message"></p>
+                </form>
+
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 02-B</span><h3>RESIDENT DIRECTORY</h3></div><span class="small-tag">DATABASE</span></div>
+                    <div id="residents-list" class="data-list"></div>
+                </div>
             </div>
-            <div class="panel">
-                <h3>COMMAND BRIEFING</h3>
-                <p class="muted">Centralized monitoring of residents, accommodation, personnel, supplies and bunker operations.</p>
-                <div id="dashboard-inventory" class="mini-grid"></div>
+        </section>
+
+        <!-- ROOMS -->
+        <section id="rooms" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">03 / FACILITY MANAGEMENT</span><h2>ROOM <em>REGISTRY</em></h2></div>
+                <span class="section-code">FILE: ROM-03</span>
+            </div>
+            <div class="data-panel full-panel">
+                <div class="panel-heading"><div><span class="panel-index">RECORD 03-A</span><h3>FACILITY ROOM DIRECTORY</h3></div><span class="small-tag">ROOM DATABASE</span></div>
+                <div id="rooms-list" class="data-list"></div>
             </div>
         </section>
 
-        <section id="residents" class="section panel">
-            <p class="eyebrow">PERSONNEL REGISTER / 01</p>
-            <h2>RESIDENT MANAGEMENT</h2>
-            <form id="resident-form" class="form-grid">
-                <input id="name" placeholder="Resident name" required>
-                <input id="age" type="number" min="1" placeholder="Age" required>
-                <select id="gender" required>
-                    <option value="">Select gender</option>
-                    <option>Male</option><option>Female</option><option>Other</option>
-                </select>
-                <button>ADD RESIDENT</button>
-            </form>
-            <p class="message" id="resident-message"></p>
-            <div class="table-wrap" id="residents-list"></div>
+        <!-- ALLOCATION -->
+        <section id="allocation" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">04 / ACCOMMODATION CONTROL</span><h2>ROOM <em>ALLOCATION</em></h2></div>
+                <span class="section-code">FILE: ALC-04</span>
+            </div>
+            <div class="content-grid">
+                <form id="assignment-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 04-A</span><h3>ASSIGN A ROOM</h3></div></div>
+                    <label for="assignment-resident">SELECT RESIDENT</label>
+                    <select id="assignment-resident" name="resident_id" required><option value="">Choose resident</option></select>
+                    <label for="assignment-room">SELECT ROOM</label>
+                    <select id="assignment-room" name="room_id" required><option value="">Choose room</option></select>
+                    <button type="submit" class="submit-button">CONFIRM ALLOCATION <span>↗</span></button>
+                    <p id="assignment-message" class="form-message"></p>
+                </form>
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 04-B</span><h3>ALLOCATION LOG</h3></div></div>
+                    <div id="assignments-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="rooms" class="section panel">
-            <p class="eyebrow">ACCOMMODATION REGISTER / 02</p>
-            <h2>ROOM DIRECTORY</h2>
-            <div class="table-wrap" id="rooms-list"></div>
+        <!-- STAFF -->
+        <section id="staff" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">05 / PERSONNEL DIVISION</span><h2>STAFF <em>COMMAND</em></h2></div>
+                <span class="section-code">FILE: STF-05</span>
+            </div>
+            <div class="content-grid">
+                <form id="staff-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 05-A</span><h3>REGISTER PERSONNEL</h3></div></div>
+                    <label for="staff-name">FULL NAME</label>
+                    <input type="text" id="staff-name" name="name" placeholder="Personnel name" required>
+                    <label for="staff-department">DEPARTMENT</label>
+                    <input type="text" id="staff-department" name="department" placeholder="e.g. Medical" required>
+                    <label for="staff-designation">DESIGNATION</label>
+                    <input type="text" id="staff-designation" name="designation" placeholder="Role / designation" required>
+                    <label for="staff-contact">CONTACT</label>
+                    <input type="text" id="staff-contact" name="contact" placeholder="Contact details" required>
+                    <button type="submit" class="submit-button">REGISTER PERSONNEL <span>↗</span></button>
+                    <p id="staff-message" class="form-message"></p>
+                </form>
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 05-B</span><h3>PERSONNEL DIRECTORY</h3></div></div>
+                    <div id="staff-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="assignments" class="section panel">
-            <p class="eyebrow">ACCOMMODATION CONTROL / 03</p>
-            <h2>ROOM ALLOCATION</h2>
-            <form id="assignment-form" class="form-grid">
-                <select id="assignment-resident" required>
-                    <option value="">Select resident</option>
-                </select>
-                <select id="assignment-room" required>
-                    <option value="">Select room</option>
-                </select>
-                <button>ASSIGN ROOM</button>
-            </form>
-            <p class="message" id="assignment-message"></p>
-            <div class="table-wrap" id="assignments-list"></div>
+        <!-- INVENTORY -->
+        <section id="inventory" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">06 / LOGISTICS & PROVISIONS</span><h2>SUPPLY <em>DEPOT</em></h2></div>
+                <span class="section-code">FILE: INV-06</span>
+            </div>
+            <div class="content-grid">
+                <div class="form-stack">
+                    <form id="inventory-form" class="form-panel">
+                        <div class="panel-heading"><div><span class="panel-index">FORM 06-A</span><h3>ADD RESOURCE</h3></div></div>
+                        <label for="resource-name">RESOURCE NAME</label>
+                        <input type="text" id="resource-name" name="resource_name" placeholder="e.g. Drinking Water" required>
+                        <label for="resource-category">CATEGORY</label>
+                        <select id="resource-category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Essential">Essential</option>
+                            <option value="Medical">Medical</option>
+                            <option value="Food">Food</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="form-row">
+                            <div><label for="resource-unit">UNIT</label><input type="text" id="resource-unit" name="unit" placeholder="e.g. Litres" required></div>
+                            <div><label for="resource-quantity">QUANTITY</label><input type="number" id="resource-quantity" name="quantity" min="0" placeholder="0" required></div>
+                        </div>
+                        <button type="submit" class="submit-button">UPDATE INVENTORY <span>↗</span></button>
+                    </form>
+
+                    <form id="consume-form" class="form-panel compact-form">
+                        <div class="panel-heading"><div><span class="panel-index">FORM 06-B</span><h3>RECORD CONSUMPTION</h3></div></div>
+                        <label for="consume-resource">SELECT RESOURCE</label>
+                        <select id="consume-resource" name="resource_id" required><option value="">Choose resource</option></select>
+                        <label for="consume-quantity">QUANTITY USED</label>
+                        <input type="number" id="consume-quantity" name="quantity" min="1" placeholder="Enter quantity" required>
+                        <button type="submit" class="submit-button red-button">LOG CONSUMPTION <span>↗</span></button>
+                        <p id="inventory-message" class="form-message"></p>
+                    </form>
+                </div>
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 06-C</span><h3>RESOURCE INVENTORY</h3></div><span class="small-tag">SUPPLY REGISTER</span></div>
+                    <div id="inventory-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="staff" class="section panel">
-            <p class="eyebrow">PERSONNEL / 04</p>
-            <h2>STAFF MANAGEMENT</h2>
-            <form id="staff-form" class="form-grid">
-                <input id="staff-name" placeholder="Full name" required>
-                <input id="staff-department" placeholder="Department" required>
-                <input id="staff-designation" placeholder="Designation" required>
-                <input id="staff-contact" placeholder="Contact number" required>
-                <button>ADD STAFF</button>
-            </form>
-            <p class="message" id="staff-message"></p>
-            <div class="table-wrap" id="staff-list"></div>
+        <!-- MEDICAL -->
+        <section id="medical" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">07 / HEALTH SERVICES</span><h2>MEDICAL <em>RECORDS</em></h2></div>
+                <span class="section-code">FILE: MED-07</span>
+            </div>
+            <div class="content-grid">
+                <form id="medical-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 07-A</span><h3>NEW MEDICAL ENTRY</h3></div></div>
+                    <label for="medical-resident">SELECT RESIDENT</label>
+                    <select id="medical-resident" name="resident_id" required><option value="">Choose resident</option></select>
+                    <label for="diagnosis">MEDICAL NOTES</label>
+                    <textarea id="diagnosis" name="diagnosis" rows="3" placeholder="Enter diagnosis / notes" required></textarea>
+                    <label for="treatment">TREATMENT</label>
+                    <textarea id="treatment" name="treatment" rows="3" placeholder="Enter treatment details" required></textarea>
+                    <button type="submit" class="submit-button">SAVE MEDICAL RECORD <span>↗</span></button>
+                    <p id="medical-message" class="form-message"></p>
+                </form>
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 07-B</span><h3>MEDICAL REGISTER</h3></div></div>
+                    <div id="medical-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="inventory" class="section panel">
-            <p class="eyebrow">SUPPLY CONTROL / 05</p>
-            <h2>INVENTORY MANAGEMENT</h2>
-            <form id="inventory-form" class="form-grid">
-                <input id="resource-name" placeholder="Resource name" required>
-                <input id="resource-category" placeholder="Category" required>
-                <input id="resource-unit" placeholder="Unit (litres, packets...)" required>
-                <input id="resource-quantity" type="number" min="0" placeholder="Initial quantity" required>
-                <button>ADD RESOURCE</button>
-            </form>
-            <form id="consume-form" class="form-grid secondary-form">
-                <select id="consume-resource" required>
-                    <option value="">Select resource</option>
-                </select>
-                <input id="consume-quantity" type="number" min="1" placeholder="Quantity used" required>
-                <button class="warning-button">RECORD CONSUMPTION</button>
-            </form>
-            <p class="message" id="inventory-message"></p>
-            <div class="table-wrap" id="inventory-list"></div>
+        <!-- INCIDENTS -->
+        <section id="incidents" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">08 / SECURITY & EVENT CONTROL</span><h2>INCIDENT <em>LOG</em></h2></div>
+                <span class="section-code">FILE: INC-08</span>
+            </div>
+            <div class="content-grid">
+                <form id="incident-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 08-A</span><h3>REPORT AN INCIDENT</h3></div></div>
+                    <label for="incident-type">INCIDENT TYPE</label>
+                    <input type="text" id="incident-type" name="incident_type" placeholder="e.g. Power Failure" required>
+                    <label for="incident-description">DESCRIPTION</label>
+                    <textarea id="incident-description" name="description" rows="4" placeholder="Describe the event" required></textarea>
+                    <label for="incident-status">CURRENT STATUS</label>
+                    <select id="incident-status" name="status" required>
+                        <option value="">Select status</option>
+                        <option value="Open">Open</option>
+                        <option value="Under Investigation">Under Investigation</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                    <button type="submit" class="submit-button red-button">FILE INCIDENT REPORT <span>↗</span></button>
+                    <p id="incident-message" class="form-message"></p>
+                </form>
+                <div class="data-panel incident-data">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 08-B</span><h3>INCIDENT REGISTER</h3></div><span class="red-stamp small-stamp">SECURITY</span></div>
+                    <div id="incidents-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="medical" class="section panel">
-            <p class="eyebrow">HEALTH REGISTER / 06</p>
-            <h2>MEDICAL RECORDS</h2>
-            <form id="medical-form" class="form-grid">
-                <select id="medical-resident" required>
-                    <option value="">Select resident</option>
-                </select>
-                <input id="diagnosis" placeholder="Diagnosis" required>
-                <input id="treatment" placeholder="Treatment / notes" required>
-                <button>SAVE MEDICAL RECORD</button>
-            </form>
-            <p class="message" id="medical-message"></p>
-            <div class="table-wrap" id="medical-list"></div>
+        <!-- DUTY ROSTER -->
+        <section id="schedule" class="section">
+            <div class="section-heading">
+                <div><span class="eyebrow">09 / OPERATIONS & PERSONNEL</span><h2>DUTY <em>ROSTER</em></h2></div>
+                <span class="section-code">FILE: DUT-09</span>
+            </div>
+            <div class="content-grid">
+                <form id="schedule-form" class="form-panel">
+                    <div class="panel-heading"><div><span class="panel-index">FORM 09-A</span><h3>ASSIGN DUTY</h3></div></div>
+                    <label for="schedule-staff">SELECT STAFF MEMBER</label>
+                    <select id="schedule-staff" name="staff_id" required><option value="">Choose personnel</option></select>
+                    <label for="duty-date">DUTY DATE</label>
+                    <input type="date" id="duty-date" name="duty_date" required>
+                    <label for="duty-shift">SHIFT</label>
+                    <select id="duty-shift" name="shift" required>
+                        <option value="">Select shift</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Night">Night</option>
+                    </select>
+                    <button type="submit" class="submit-button">CONFIRM DUTY ASSIGNMENT <span>↗</span></button>
+                    <p id="schedule-message" class="form-message"></p>
+                </form>
+                <div class="data-panel">
+                    <div class="panel-heading"><div><span class="panel-index">RECORD 09-B</span><h3>ACTIVE DUTY ROSTER</h3></div></div>
+                    <div id="schedules-list" class="data-list"></div>
+                </div>
+            </div>
         </section>
 
-        <section id="incidents" class="section panel">
-            <p class="eyebrow">OPERATIONS LOG / 07</p>
-            <h2>EMERGENCY INCIDENTS</h2>
-            <form id="incident-form" class="form-grid">
-                <input id="incident-type" placeholder="Incident type" required>
-                <input id="incident-description" placeholder="Description" required>
-                <select id="incident-status">
-                    <option>Open</option><option>Under Review</option><option>Resolved</option>
-                </select>
-                <button>LOG INCIDENT</button>
-            </form>
-            <p class="message" id="incident-message"></p>
-            <div class="table-wrap" id="incidents-list"></div>
-        </section>
-
-        <section id="schedules" class="section panel">
-            <p class="eyebrow">PERSONNEL OPERATIONS / 08</p>
-            <h2>DUTY SCHEDULES</h2>
-            <form id="schedule-form" class="form-grid">
-                <select id="schedule-staff" required>
-                    <option value="">Select staff member</option>
-                </select>
-                <input id="duty-date" type="date" required>
-                <select id="duty-shift" required>
-                    <option value="">Select shift</option>
-                    <option>Morning</option><option>Afternoon</option><option>Night</option>
-                </select>
-                <button>CREATE SCHEDULE</button>
-            </form>
-            <p class="message" id="schedule-message"></p>
-            <div class="table-wrap" id="schedules-list"></div>
-        </section>
-
-        <footer>OPERATION SAFE HAVEN • BUNKER MANAGEMENT SYSTEM • 2026</footer>
+        <footer class="footer">
+            <div class="footer-brand">OPERATION <strong>SAFE HAVEN</strong></div>
+            <p>UNDERGROUND COMMAND SYSTEM · HISTORICAL DESIGN CONCEPT</p>
+            <span>END OF TRANSMISSION // 1944</span>
+        </footer>
     </main>
 </div>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
+
